@@ -1,17 +1,21 @@
 # Your details. Change these and the whole site updates.
-name: "Shaivi P"
-headline: "I build AI tools that show their work."
+# Projects live in _data/projects.yml, not here.
+name: "Shaivi Prasad"
+role: "AI and backend engineer. I build agents that show their work."
+school: "CS student at SRM."
+city: "Based in Bengaluru."
 about: >-
-  I'm Shaivi. My latest, LeadSage, researches companies and drafts sales
-  emails with a source behind every line, and I measured it against
-  hand-labelled data before calling it done.
+  I study CS (AI and ML) at SRM. I like building things that hold up in the
+  real world, so I measure them: precision, recall and tests, not vibes. I
+  also write short teardowns of how products shape behaviour.
+skills: [Python, FastAPI, RAG, Local LLMs, React, SQLite, pytest]
 email: "shaiviprasad8@gmail.com"
 github: "Sp-dev5"
 linkedin: "shaivi-prasad-6074bb222"
-resume: ""                        # optional: link to a PDF, e.g. /assets/resume.pdf
+resume: "/assets/files/Shaivi-Prasad-CV.pdf"   # leave "" to hide the Resume buttons
 
-title: "Shaivi P · Portfolio"
-description: "Portfolio: projects I designed and built."
+title: "Shaivi Prasad · AI and backend engineer"
+description: "Shaivi Prasad builds AI agents that show their work. Projects, results and contact."
 url: "https://sp-dev5.github.io"
 baseurl: ""
 

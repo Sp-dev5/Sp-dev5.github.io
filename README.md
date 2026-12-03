@@ -1,23 +1,22 @@
 # Portfolio
 
-Static site on GitHub Pages. No build step on your side: GitHub runs Jekyll and serves the result.
+Static site on GitHub Pages. GitHub runs Jekyll and serves the result, so there is no build step on your side.
 
 ## Add or change a project
 
 Edit `_data/projects.yml` and commit. That is the only file you touch.
 
-- `kind: solo` shows as a full card under **My projects**. `kind: team` shows as one line in the **Also built with teams** sidenote.
-- `status: building` gives a smaller "Building now" card. Change it to `shipped` when it is done, and add `summary`, `highlights`, `image` and `links`.
-- `order` sets position within its section. `hidden: true` keeps an entry off the site.
-- Screenshots go in `assets/img/`. Use `.webp` under ~150 KB so the page stays fast.
+- A `solo` project with `status: shipped` gets its own stop on the road, its own hanging sign, and (if it is the first one) the proof line in the hero. Give it `stats`, `steps` and `links`.
+- A `solo` project with `status: building` shows as a card under **Building now**. Give it `when` (the dates) and a one-line `tagline`. When it ships, change the status and add its numbers.
+- `kind: team` shows as one line under **Built with teams**.
+- `hidden: true` keeps an entry off the site. Hidden "building" entries still count in "two more on the road".
+- `order` sets position within its section.
 
-Your name, headline, email and links live in `_config.yml`.
+Your name, role line, about text, skills, email, links and resume live in `_config.yml`. The resume PDF is `assets/files/Shaivi-Prasad-CV.pdf`.
 
 ## Publish
 
-1. The repository must be public and named `Sp-dev5.github.io`.
-2. Settings → Pages → Source: **Deploy from a branch**, branch `main`, folder `/ (root)`.
-3. The site is live at https://sp-dev5.github.io within a minute or two of each push.
+Settings, then Pages: deploy from branch `main`, folder `/ (root)`. The site updates at https://sp-dev5.github.io a minute or two after each push.
 
 ## Preview locally (optional)
 

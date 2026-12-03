@@ -2,13 +2,17 @@
 #  Every project on the site comes from this file.
 #  To add one: copy an entry, change the fields, commit. No HTML.
 #
-#  kind:    solo  -> big card in "My projects"
-#           team  -> one line in the "Also built with teams" sidenote
+#  kind:    solo  -> its own stop on the road (shipped) or a card in "Building now"
+#           team  -> one line in "Built with teams"
 #  status:  shipped | building
 #  order:   lower number shows first (inside its section)
-#  hidden:  true keeps an entry in the file but off the site
+#  hidden:  true keeps an entry off the site. Hidden "building" entries still
+#           count as "on the road" in the hero line.
 #
-#  Optional fields: image, image_alt, highlights, links, role, year
+#  Shipped solo fields: title, tagline, summary, short (used in the hero),
+#    stats (value, label, short), steps (key, title, text), links (label, url)
+#  Building fields: title, when, tagline, summary
+#  Team fields: title, award (optional), tagline, role
 # ─────────────────────────────────────────────────────────────
 
 - id: leadsage
@@ -16,69 +20,78 @@
   status: shipped
   order: 1
   title: LeadSage
-  tagline: Prospect research and first emails for teams that sell to businesses.
-  summary: >-
-    Describe your ideal customer and give it a list of companies. LeadSage
-    researches each one, scores it with reasons and a quote behind every
-    reason, finds who to write to and drafts the email. A person approves
-    every email before it sends from their own Gmail. Runs on a laptop with
-    local models and no paid APIs.
-  highlights:
-    - "87% precision and 100% recall on \"worth a rep's time\" against 57 hand-labelled companies: it never dropped a lead the person wanted."
-    - "Run on 66 real companies: 55 worth contacting, 29 emails drafted."
-    - "Sending, reply detection and do-not-contact tested end to end on real Gmail."
-    - "870 automated tests, plus security and secrets scans, on every pull request."
-  stack: [Python, FastAPI, SQLite, Ollama, Local LLMs, SMTP/IMAP]
-  image: /assets/img/leadsage-leads.webp
-  image_alt: "LeadSage leads page: three companies scored, one qualified and two disqualified, each with its reason"
+  short: a sales research agent
+  tagline: >-
+    An AI agent that does the company research and first-draft outreach that
+    sales reps spend hours on. Every claim has a quote behind it, and a person
+    approves every email.
+  stats:
+    - value: "87%"
+      short: precision
+      label: precision on 57 hand-labelled companies
+    - value: "100%"
+      short: recall
+      label: "recall: it never dropped a lead worth contacting"
+    - value: "870"
+      short: tests
+      label: automated tests on every pull request
+  steps:
+    - key: Research
+      title: Reads the company
+      text: Pulls the company's own site, job boards and startup news, and keeps every fact with the exact quote it came from.
+    - key: Score
+      title: Scores the fit
+      text: Rates each company against the ideal customer profile and says why. Code, not the model, owns the final number.
+    - key: Draft
+      title: Writes the first email
+      text: Finds the right person and drafts a first email and follow-ups. A line with no matching quote is cut.
+    - key: Approve
+      title: A person signs off
+      text: Nothing sends on its own. A rep approves each email, replies stop the follow-ups, and opt-outs are respected.
   links:
-    - label: Watch the 68s demo
+    - label: Watch the 68-second demo
       url: https://github.com/Sp-dev5/LeadSage-overview/releases/download/demo-v1/leadsage-demo.mp4
-    - label: Overview and results
+    - label: Results and write-up
       url: https://github.com/Sp-dev5/LeadSage-overview
 
-# ── In progress. Hidden until each has a name, one line and a repo. Fill in, then set hidden: false ──
-
-- id: project-two
+- id: asr-error-taxonomy
   kind: solo
   status: building
   order: 2
-  hidden: true
-  title: "[PLACEHOLDER] Project two"
-  tagline: "[PLACEHOLDER] One line: who it is for and what it does for them."
-  stack: [PLACEHOLDER]
+  title: ASR Error Taxonomy
+  when: Dec 8 to 20
+  tagline: >-
+    Sarvam's eval tools score how wrong a transcript is. This one says what
+    kind of wrong, and measures how often it is right.
+  summary: >-
+    Hindi and Hinglish speech. Twelve named error types, from flipped
+    negations to wrong scripts, scored against 200 to 300 clips I'm labelling
+    by hand. Repo goes public Dec 20.
 
+# ── Not named yet. Fill in, then set hidden: false ──
 - id: project-three
   kind: solo
   status: building
   order: 3
   hidden: true
   title: "[PLACEHOLDER] Project three"
+  when: "[PLACEHOLDER]"
   tagline: "[PLACEHOLDER] One line: who it is for and what it does for them."
-  stack: [PLACEHOLDER]
 
 # ── Team projects (sidenote) ──
-
 - id: hiresense
   kind: team
-  status: shipped
   order: 1
   title: HireSense
-  tagline: AI recruitment platform, from resume analysis to proctored assessments.
-  role: "frontend. I set up the React app, built the landing, login and resume-upload pages, and led the UI/UX overhaul"
-  stack: [React, Flask, PostgreSQL, WebRTC]
-  links:
-    - label: Code
-      url: https://github.com/Akshat-Tiwari69/HireSense
+  award: 1st place, SRM Innovation Hackathon
+  tagline: AI hiring platform, from resume analysis to proctored assessments.
+  role: the React frontend
+  url: https://github.com/Akshat-Tiwari69/HireSense
 
 - id: route-resilience
   kind: team
-  status: shipped
   order: 2
   title: Route Resilience
   tagline: Finds the road junctions a city can't afford to lose, from satellite imagery.
-  role: "the graph and resilience lane. I turned the predicted road mask into a healed, routable graph and built the junction-criticality and resilience scoring behind the core result"
-  stack: [PyTorch, SegFormer, networkx, Streamlit]
-  links:
-    - label: Code
-      url: https://github.com/Akshat-Tiwari69/Trace
+  role: the road graph and resilience scoring
+  url: https://github.com/Akshat-Tiwari69/Trace
