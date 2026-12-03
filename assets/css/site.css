@@ -218,7 +218,7 @@ main.wrap { padding-top: 64px; padding-bottom: 24px; }
 
 :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 @media (max-width: 600px) {
-  .hero::after { width: 220px; height: 100px; right: -60px; opacity: .45; transform: scale(.7); transform-origin: bottom right; }
+  .hero::after { display: none; }
   .project-body { padding: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
