@@ -1,9 +1,10 @@
 # Your details. Change these and the whole site updates.
 name: "Shaivi P"
-headline: "I build AI tools that do real work, and I measure whether they do it."
+headline: "I build AI tools that show their work."
 about: >-
-  I'm Shaivi. I design and build AI tools end to end, from the model to the
-  interface, and I test them against real data before I call them done.
+  I'm Shaivi. My latest, LeadSage, researches companies and drafts sales
+  emails with a source behind every line, and I measured it against
+  hand-labelled data before calling it done.
 email: "shaiviprasad8@gmail.com"
 github: "Sp-dev5"
 linkedin: "shaivi-prasad-6074bb222"
