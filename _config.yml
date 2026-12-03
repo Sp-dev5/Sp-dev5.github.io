@@ -1,0 +1,18 @@
+# Your details. Change these and the whole site updates.
+name: "Shaivi P"
+headline: "I build AI tools that do real work, and I measure whether they do it."
+about: >-
+  I'm Shaivi. I design and build AI tools end to end, from the model to the
+  interface, and I test them against real data before I call them done.
+email: "shaiviprasad8@gmail.com"
+github: "Sp-dev5"
+linkedin: ""                      # PLACEHOLDER: your LinkedIn handle, e.g. "jane-doe"
+resume: ""                        # optional: link to a PDF, e.g. /assets/resume.pdf
+
+title: "Shaivi P · Portfolio"
+description: "Portfolio: projects I designed and built."
+url: "https://sp-dev5.github.io"
+baseurl: ""
+
+markdown: kramdown
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, .github]

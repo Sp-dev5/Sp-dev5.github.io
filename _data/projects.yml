@@ -1,0 +1,84 @@
+# ─────────────────────────────────────────────────────────────
+#  Every project on the site comes from this file.
+#  To add one: copy an entry, change the fields, commit. No HTML.
+#
+#  kind:    solo  -> big card in "My projects"
+#           team  -> one line in the "Also built with teams" sidenote
+#  status:  shipped | building
+#  order:   lower number shows first (inside its section)
+#  hidden:  true keeps an entry in the file but off the site
+#
+#  Optional fields: image, image_alt, highlights, links, role, year
+# ─────────────────────────────────────────────────────────────
+
+- id: leadsage
+  kind: solo
+  status: shipped
+  order: 1
+  title: LeadSage
+  tagline: Prospect research and first emails for teams that sell to businesses.
+  summary: >-
+    Describe your ideal customer and give it a list of companies. LeadSage
+    researches each one, scores it with reasons and a quote behind every
+    reason, finds who to write to and drafts the email. A person approves
+    every email before it sends from their own Gmail. Runs on a laptop with
+    local models and no paid APIs.
+  highlights:
+    - "87% precision and 100% recall on \"worth a rep's time\" against 57 hand-labelled companies: it never dropped a lead the person wanted."
+    - "Run on 66 real companies: 55 worth contacting, 29 emails drafted."
+    - "Sending, reply detection and do-not-contact tested end to end on real Gmail."
+    - "870 automated tests, plus security and secrets scans, on every pull request."
+  stack: [Python, FastAPI, SQLite, Ollama, Local LLMs, SMTP/IMAP]
+  image: /assets/img/leadsage-leads.webp
+  image_alt: "LeadSage leads page: three companies scored, one qualified and two disqualified, each with its reason"
+  links:
+    - label: Watch the 68s demo
+      url: https://github.com/Sp-dev5/LeadSage-overview/releases/download/demo-v1/leadsage-demo.mp4
+    - label: Overview and results
+      url: https://github.com/Sp-dev5/LeadSage-overview
+
+# ── In progress. Hidden until each has a name, one line and a repo. Fill in, then set hidden: false ──
+
+- id: project-two
+  kind: solo
+  status: building
+  order: 2
+  hidden: true
+  title: "[PLACEHOLDER] Project two"
+  tagline: "[PLACEHOLDER] One line: who it is for and what it does for them."
+  stack: [PLACEHOLDER]
+
+- id: project-three
+  kind: solo
+  status: building
+  order: 3
+  hidden: true
+  title: "[PLACEHOLDER] Project three"
+  tagline: "[PLACEHOLDER] One line: who it is for and what it does for them."
+  stack: [PLACEHOLDER]
+
+# ── Team projects (sidenote) ──
+
+- id: hiresense
+  kind: team
+  status: shipped
+  order: 1
+  title: HireSense
+  tagline: AI recruitment platform, from resume analysis to proctored assessments.
+  role: "frontend. I set up the React app, built the landing, login and resume-upload pages, and led the UI/UX overhaul"
+  stack: [React, Flask, PostgreSQL, WebRTC]
+  links:
+    - label: Code
+      url: https://github.com/Akshat-Tiwari69/HireSense
+
+- id: route-resilience
+  kind: team
+  status: shipped
+  order: 2
+  title: Route Resilience
+  tagline: Finds the road junctions a city can't afford to lose, from satellite imagery.
+  role: "the graph and resilience lane. I turned the predicted road mask into a healed, routable graph and built the junction-criticality and resilience scoring behind the core result"
+  stack: [PyTorch, SegFormer, networkx, Streamlit]
+  links:
+    - label: Code
+      url: https://github.com/Akshat-Tiwari69/Trace

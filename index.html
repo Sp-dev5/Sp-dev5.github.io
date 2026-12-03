@@ -1,0 +1,130 @@
+---
+layout: null
+---
+{%- assign visible = site.data.projects | where_exp: "p", "p.hidden != true" -%}
+{%- assign solo = visible | where: "kind", "solo" | sort: "order" -%}
+{%- assign team = visible | where: "kind", "team" | sort: "order" -%}
+{%- assign palette = "red,blue,yellow,green,grey" | split: "," -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}</title>
+  <meta name="description" content="{{ site.headline | escape }}">
+  <meta property="og:title" content="{{ site.title | escape }}">
+  <meta property="og:description" content="{{ site.headline | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}/">
+  {%- assign og = solo | where_exp: "p", "p.image" | first -%}
+  {%- if og %}
+  <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}{{ og.image }}">
+  {%- endif %}
+  <meta name="theme-color" content="#1f47d6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f47d6'/%3E%3Crect x='6' y='10' width='20' height='12' fill='%23e5402e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <nav class="topnav" aria-label="Contact">
+        <span class="mark">{{ site.name }}</span>
+        <span class="navlinks">
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
+        </span>
+      </nav>
+      <p class="eyebrow">Portfolio</p>
+      <h1>{{ site.headline }}</h1>
+      <p class="about">{{ site.about }}</p>
+      <p class="cta">
+        <a class="btn btn-solid" href="mailto:{{ site.email }}">Email me</a>
+        <a class="btn" href="https://github.com/{{ site.github }}">GitHub</a>
+        {%- if site.linkedin != "" %}
+        <a class="btn" href="https://www.linkedin.com/in/{{ site.linkedin }}">LinkedIn</a>
+        {%- endif %}
+        {%- if site.resume != "" %}
+        <a class="btn" href="{{ site.resume | relative_url }}">Résumé</a>
+        {%- endif %}
+      </p>
+    </div>
+  </header>
+
+  <main id="work" class="wrap">
+    <section aria-labelledby="mine">
+      <h2 id="mine" class="section-title">My projects</h2>
+      <p class="section-sub">Designed, built and tested by me.</p>
+      <div class="grid">
+      {%- for p in solo %}
+      {%- assign colour = palette[forloop.index0] | default: "blue" %}
+      <article class="project {% if p.status == 'building' %}is-building{% else %}is-shipped{% endif %} c-{{ colour }}" id="{{ p.id }}">
+        <div class="ribs" aria-hidden="true"></div>
+        <div class="project-body">
+          <div class="project-text">
+            <p class="status status-{{ p.status }}">{% if p.status == "building" %}Building now{% else %}Shipped{% endif %}{% if p.year %} · {{ p.year }}{% endif %}</p>
+            <h3>{{ p.title }}</h3>
+            <p class="tagline">{{ p.tagline }}</p>
+            {%- if p.summary %}
+            <p class="summary">{{ p.summary }}</p>
+            {%- endif %}
+            {%- if p.highlights %}
+            <ul class="highlights">
+              {%- for h in p.highlights %}
+              <li>{{ h }}</li>
+              {%- endfor %}
+            </ul>
+            {%- endif %}
+            {%- if p.stack %}
+            <ul class="stack" aria-label="Built with">
+              {%- for s in p.stack %}<li>{{ s }}</li>{% endfor %}
+            </ul>
+            {%- endif %}
+            {%- if p.links %}
+            <p class="links">
+              {%- for l in p.links %}
+              <a href="{{ l.url }}"{% if forloop.first %} class="primary"{% endif %}>{{ l.label }} <span aria-hidden="true">→</span></a>
+              {%- endfor %}
+            </p>
+            {%- endif %}
+          </div>
+          {%- if p.image %}
+          <figure class="shot">
+            <img src="{{ p.image | relative_url }}" alt="{{ p.image_alt | escape }}" width="1600" height="1000" {% unless forloop.first %}loading="lazy" {% endunless %}decoding="async">
+          </figure>
+          {%- endif %}
+        </div>
+      </article>
+      {%- endfor %}
+      </div>
+    </section>
+
+    {%- if team.size > 0 %}
+    <aside class="team" aria-labelledby="teamwork">
+      <h2 id="teamwork">Also built with teams</h2>
+      <ul>
+        {%- for p in team %}
+        <li>
+          <span class="team-title">{% if p.links %}<a href="{{ p.links[0].url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</span>
+          <span class="team-desc">{{ p.tagline }}{% if p.role %} <em>My part: {{ p.role }}.</em>{% endif %}</span>
+        </li>
+        {%- endfor %}
+      </ul>
+    </aside>
+    {%- endif %}
+  </main>
+
+  <footer id="contact" class="foot">
+    <div class="wrap">
+      <p class="foot-big">Want to talk?</p>
+      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      <p class="foot-links">
+        <a href="https://github.com/{{ site.github }}">GitHub</a>
+        {%- if site.linkedin != "" %} · <a href="https://www.linkedin.com/in/{{ site.linkedin }}">LinkedIn</a>{% endif %}
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
