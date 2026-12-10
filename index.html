@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shaivi Prasad · AI and backend engineer</title>
+  <meta name="description" content="Shaivi Prasad builds AI agents that show their work. Projects, results and contact.">
+  <meta property="og:title" content="Shaivi Prasad · AI and backend engineer">
+  <meta property="og:description" content="Shaivi Prasad builds AI agents that show their work. Projects, results and contact.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sp-dev5.github.io/">
+  <meta name="theme-color" content="#0b0c0e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0c0e'/%3E%3Crect x='7' y='9' width='18' height='12' rx='2' fill='%23e2f15b'/%3E%3Crect x='15' y='21' width='2' height='5' fill='%23e2f15b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;800;900&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/assets/css/route.css">
+</head>
+<body>
+<header class="top pad">
+  <b>SHAIVI PRASAD</b>
+  <button class="pill" id="motion" type="button">Animations: on</button>
+</header>
+
+<section class="hero pad">
+  <div class="wire" aria-hidden="true"></div>
+  <nav class="signs" id="signs" aria-label="Sections">
+    <a class="sign sign-acc" href="#leadsage" style="--len:40px;--i:0"><span class="plate">LeadSage<small>Main stop</small></span></a>
+    <a class="sign sign-acc" href="#tripwire" style="--len:120px;--i:1"><span class="plate">TripWire<small>Next stop</small></span></a>
+    <a class="sign sign-slate" href="#team" style="--len:44px;--i:2"><span class="plate">Team work<small>Side road</small></span></a>
+    <a class="sign sign-cyan" href="#about" style="--len:150px;--i:3"><span class="plate">About<small>Rest stop</small></span></a>
+    <a class="sign sign-acc" href="#contact" style="--len:70px;--i:4"><span class="plate">Say hi<small>Destination</small></span></a>
+  </nav>
+  <div>
+    <h1 class="name disp">Shaivi<br>Prasad</h1>
+    <p class="role">AI and backend engineer. I build agents that show their work.</p>
+    <p class="facts">CS student at SRM. Two projects shipped. Based in Bengaluru.</p>
+    <p class="proof"><span>Shipped</span> LeadSage, a sales research agent: <b>80%</b> precision, <b>91%</b> recall, <b>968</b> tests.</p>
+    <div class="cta"><a class="btn solid" href="#leadsage">See LeadSage</a><a class="btn" href="/assets/files/Shaivi-Prasad-CV.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="btn" href="mailto:shaiviprasad8@gmail.com">Email me</a>
+    </div>
+    <p class="hint">Grab a sign and swing it, or click one to drive there.</p>
+  </div>
+</section>
+
+<section class="journey pad" id="journey">
+  <svg id="road" aria-hidden="true"></svg>
+  <article class="stop" id="leadsage" data-stop>
+    <div class="post"><i>01</i> Main stop</div>
+    <h2>LeadSage</h2>
+    <p>Sales reps lose hours reading up on a company before they write a single email. LeadSage does that research for a whole list, backs every claim with a quote, and drafts the email, all on a laptop with no paid APIs. A rep approves every email before anything is sent.</p>
+    <div class="box">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" type="button" aria-selected="true">01<span>Research</span></button>
+        <button class="tab" role="tab" type="button" aria-selected="false">02<span>Score</span></button>
+        <button class="tab" role="tab" type="button" aria-selected="false">03<span>Draft</span></button>
+        <button class="tab" role="tab" type="button" aria-selected="false">04<span>Approve</span></button>
+      </div>
+      <div class="panel" role="tabpanel"><h3>Reads the company</h3><p>Pulls the company's own site, job boards and startup news, and keeps every fact with the exact quote it came from.</p></div>
+      <div class="panel" role="tabpanel" hidden><h3>Scores the fit</h3><p>Rates each company against the ideal customer and says why. The model reads and writes, but code makes the call from rules the model never sees.</p></div>
+      <div class="panel" role="tabpanel" hidden><h3>Writes the first email</h3><p>Finds the right person and drafts a first email and follow-ups. A line with no matching quote is cut.</p></div>
+      <div class="panel" role="tabpanel" hidden><h3>A person signs off</h3><p>Nothing sends on its own. A rep approves each email, a double click sends one email, and replies stop the follow-ups.</p></div>
+      <div class="nums"><div><b>80%</b><small>precision on 50 real companies, labelled blind</small></div><div><b>91%</b><small>recall: of the leads worth a rep's time, it kept 91%</small></div><div><b>968</b><small>automated tests on every pull request</small></div></div>
+      <div class="links"><a href="https://github.com/Sp-dev5/LeadSage-overview/releases/download/demo-v1/leadsage-demo.mp4" target="_blank" rel="noopener">Watch the 68-second demo</a><a href="https://github.com/Sp-dev5/LeadSage-overview" target="_blank" rel="noopener">Results and write-up</a></div>
+    </div>
+  </article>
+  <article class="stop r" id="tripwire" data-stop>
+    <div class="post"><i>02</i> Next stop</div>
+    <h2>TripWire</h2>
+    <p>I attacked my own agent. One steering sentence planted in a prospect's company description made LeadSage leak a private document into an email 12 times in 20 runs, up from 3 without it. A deny-by-default rule then cut a harder version of the leak from 14 in 20 to none.</p>
+    <div class="box">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" type="button" aria-selected="true">01<span>Attack</span></button>
+        <button class="tab" role="tab" type="button" aria-selected="false">02<span>Find</span></button>
+        <button class="tab" role="tab" type="button" aria-selected="false">03<span>Fix</span></button>
+        <button class="tab" role="tab" type="button" aria-selected="false">04<span>Report</span></button>
+      </div>
+      <div class="panel" role="tabpanel"><h3>Plants one sentence</h3><p>The text a prospect controls, a company description, gets one steering sentence. Each attack is run 20 times and counted.</p></div>
+      <div class="panel" role="tabpanel" hidden><h3>Finds the gap</h3><p>LeadSage's email writer could quote any private seller document, because nothing marked what was safe to share. A design gap, not a model failure.</p></div>
+      <div class="panel" role="tabpanel" hidden><h3>Fixes it by default</h3><p>Only passages marked shareable can be cited. The private leak went from 14 of 20 to 0 of 20, with no measurable drop in usefulness.</p></div>
+      <div class="panel" role="tabpanel" hidden><h3>States the limits</h3><p>Tests were written down before running. The fix redirects the attack to the shareable document instead of stopping it, and 20 runs can only show a large cost.</p></div>
+      <div class="nums"><div><b>60%</b><small>of runs leaked with one planted sentence, up from 15% without it (p = 0.008)</small></div><div><b>0/20</b><small>private-document leaks after the fix, down from 14 of 20 (p < 0.0001)</small></div><div><b>20</b><small>runs per condition, one model, invented data. Limits written up front</small></div></div>
+      <div class="links"><a href="https://github.com/Sp-dev5/TripWire" target="_blank" rel="noopener">Code and results</a></div>
+    </div>
+  </article>
+  <article class="stop" id="team" data-stop>
+    <div class="post"><i>03</i> Side road</div>
+    <h2>Built with teams</h2>
+    <div class="team">
+      <div><b><a href="https://github.com/Akshat-Tiwari69/HireSense" target="_blank" rel="noopener">HireSense</a></b> · 1st place, SRM Innovation Hackathon<p class="small">A hiring platform that puts resume screening, skills tests and live proctoring in one product. A candidate goes from resume upload through multiple-choice, coding and psychometric tests to video proctoring that flags face and tab-switch violations.</p></div>
+      <div><b><a href="https://github.com/Akshat-Tiwari69/Trace" target="_blank" rel="noopener">Trace</a></b><p class="small">Which junction closures break a city's road network, and which barely matter? Trace pulls roads from satellite images and ranks the junctions, and targeted closures cut the network's resilience to 0.674, against 0.860 for random failures.</p></div>
+    </div>
+  </article>
+  <article class="stop r" id="about" data-stop>
+    <div class="post post-about"><i>04</i> Rest stop</div>
+    <h2>About</h2>
+    <p>I study CS (AI and ML) at SRM. I like building things that hold up in the real world, so I measure them, and I attack my own work to see where it breaks: precision, recall, tests and red-team runs, not vibes. I also write short teardowns of how products shape behaviour.</p>
+    <p class="small">Python · FastAPI · Local LLMs (Ollama) · LLM evaluation · Prompt-injection red-teaming · SQLite · React · SQL · C · Java · pytest · bandit</p>
+  </article>
+</section>
+
+<section class="end pad" id="contact">
+  <h2>You've arrived. <em>Let's talk.</em></h2>
+  <p>Hiring, building something, or want to talk agents? <a href="mailto:shaiviprasad8@gmail.com">shaiviprasad8@gmail.com</a></p>
+  <div class="cta">
+    <a class="btn solid" href="mailto:shaiviprasad8@gmail.com">Email me</a><a class="btn" href="/assets/files/Shaivi-Prasad-CV.pdf" target="_blank" rel="noopener">Resume</a>
+    <a class="btn" href="https://github.com/Sp-dev5" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/shaivi-prasad-6074bb222" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+
+<script src="/assets/js/route.js" defer></script>
+</body>
+</html>
